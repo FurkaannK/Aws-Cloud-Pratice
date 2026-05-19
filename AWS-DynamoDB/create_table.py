@@ -22,6 +22,29 @@ table_provisioned = dynamodb.create_table(
 
 waiter = dynamodb.meta.client.get_waiter("table_exists")
 waiter.wait(TableName="Products", WaiterConfig={"MaxAttempts": 10, "Delay": 2})
+
+customers_table = dynamodb.create_table(
+    TableName="Customers",
+
+    KeySchema=[
+        {
+            "AttributeName": "customer_id",
+            "KeyType": "HASH"
+        }
+    ],
+
+    AttributeDefinitions=[
+        {
+            "AttributeName": "customer_id",
+            "AttributeType": "S"
+        }
+    ],
+
+    BillingMode="PAY_PER_REQUEST"
+)
+
+customers_table.wait_until_exists()
+
 for table in dynamodb.tables.all():
     print(table.name)
     
